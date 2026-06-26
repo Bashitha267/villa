@@ -3,160 +3,237 @@ $pageTitle = "Rooms & Co-Living | GreenSenz Resort & Hostel";
 $pageDesc = "Explore our comfortable AC Dormitories, private AC & Non-AC rooms, and flexible monthly co-living packages near Sigiriya. Pet-friendly and surrounded by nature.";
 ?>
 <!DOCTYPE html>
-<html class="scroll-smooth" lang="en">
+<html lang="en">
 <head>
     <?php include 'includes/head.php'; ?>
 </head>
-<body class="bg-[#F9F3E8] text-on-background font-body-md batik-bg">
+<body>
 
-    <!-- Top Navigation -->
+    <!-- Navigation -->
     <?php include 'includes/nav.php'; ?>
 
-    <main class="pt-32 pb-20">
-        <!-- Hero Title Section -->
-        <section class="max-w-container-max mx-auto px-margin-desktop text-center mb-16 reveal">
-            <h1 class="font-headline-xl text-headline-xl text-primary mb-4 font-semibold">Our Sanctuaries</h1>
-            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto italic">
-                Decent accommodation facilities surrounded by greeny nature. Perfect for digital nomads, remote workers, long stays, and group adventures.
+    <main style="padding-top: 72px;">
+
+      <!-- ======================================
+           PAGE HERO — Rooms Header
+      ======================================= -->
+      <section style="background: var(--clr-dark); padding: 100px 0 80px; position: relative; overflow: hidden;" class="vibe-glow-container">
+        <!-- Background Aura Glows -->
+        <div class="vibe-glow vibe-glow-lime" style="top: -100px; right: -50px; opacity: 0.15; width: 400px; height: 400px;"></div>
+        <div class="vibe-glow vibe-glow-teal" style="bottom: -80px; left: 10%; opacity: 0.15; width: 350px; height: 350px;"></div>
+
+        <div class="container" style="position: relative; z-index: 2;">
+          <div style="max-width: 700px;">
+            <span class="section-label light">Decent Facilities &amp; Vibe</span>
+            <div class="divider-lime"></div>
+            <h1 style="
+              font-family: var(--font-display);
+              font-size: clamp(30px, 5vw, 52px);
+              font-weight: 800;
+              color: var(--clr-white);
+              line-height: 1.05;
+              letter-spacing: -0.03em;
+              margin-bottom: 20px;
+            ">
+              Our <span style="color: var(--clr-lime);">Sanctuaries</span>
+            </h1>
+            <p style="font-size: 14px; color: rgba(255,255,255,0.65); max-width: 520px; line-height: 1.8;">
+              Decent accommodation facilities surrounded by lush nature. Perfect for digital nomads, remote workers, long stays, and group adventures.
             </p>
-        </section>
+          </div>
 
-        <!-- Room Grid -->
-        <section class="max-w-container-max mx-auto px-margin-desktop">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
-                <?php 
-                include_once 'data.php'; 
-                foreach ($rooms as $room): 
-                ?>
-                <!-- Room Card: <?php echo htmlspecialchars($room['title']); ?> -->
-                <div class="room-card bg-[#F5ECD6] rounded-xl overflow-hidden transition-all duration-300 border border-transparent saffron-glow group reveal" data-category="<?php echo htmlspecialchars($room['category']); ?>">
-                    <div class="h-80 relative overflow-hidden">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="<?php echo htmlspecialchars($room['image']); ?>" alt="<?php echo htmlspecialchars($room['title']); ?>"/>
-                        <?php if (!empty($room['badge'])): ?>
-                        <div class="absolute top-4 left-4 bg-tertiary-container/80 backdrop-blur-sm text-tertiary-fixed px-3 py-1 text-xs font-accent-label uppercase tracking-widest rounded-sm">
-                            <?php echo htmlspecialchars($room['badge']); ?>
-                        </div>
-                        <?php endif; ?>
-                    </div>
-                    <div class="p-8">
-                        <div class="wood-divider mb-6"></div>
-                        <div class="flex justify-between items-end mb-4">
-                            <h2 class="font-headline-md text-headline-md text-primary"><?php echo htmlspecialchars($room['title']); ?></h2>
-                        </div>
-                        <p class="font-body-md text-body-md text-on-surface-variant mb-6 line-clamp-2">
-                            <?php echo htmlspecialchars($room['desc']); ?>
-                        </p>
-                        <div class="flex flex-wrap items-center gap-6 mb-8 text-on-surface-variant">
-                            <?php foreach ($room['icons'] as $ico): ?>
-                            <div class="flex items-center gap-2">
-                                <span class="material-symbols-outlined text-secondary"><?php echo htmlspecialchars($ico['icon']); ?></span>
-                                <span class="font-caption text-caption"><?php echo htmlspecialchars($ico['label']); ?></span>
-                            </div>
-                            <?php endforeach; ?>
-                        </div>
-                        <a href="https://wa.me/94766800222" target="_blank" class="block w-full text-center bg-primary-container text-on-primary py-4 font-accent-label text-accent-label uppercase tracking-widest hover:opacity-90 transition-opacity shadow-lg">
-                            Inquire via WhatsApp
-                        </a>
-                    </div>
+          <!-- Pills row -->
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px;">
+            <span class="tag tag-lime">🌿 Surrounded by Nature</span>
+            <span class="tag tag-teal">🐾 Pets Welcome</span>
+            <span class="tag tag-orange">⚡ Free High-Speed WiFi</span>
+            <span class="tag tag-yellow">❄️ Air Conditioning</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+           ROOMS GRID
+      ======================================= -->
+      <section style="padding: 100px 0; background: var(--clr-cream); position: relative; overflow: hidden;" class="vibe-glow-container">
+        <!-- Background Aura Glows -->
+        <div class="vibe-glow vibe-glow-orange" style="top: 10%; right: -100px; opacity: 0.1; width: 400px; height: 400px;"></div>
+        <div class="vibe-glow vibe-glow-teal" style="bottom: 10%; left: -100px; opacity: 0.1; width: 400px; height: 400px;"></div>
+
+        <div class="container" style="position: relative; z-index: 2;">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;" id="rooms-grid">
+            <?php
+            include_once 'data.php';
+            $roomCardStyles = [
+              ['border' => 'var(--clr-lime)',   'badgeCls' => 'tag-lime',   'iconClr' => 'var(--clr-forest)', 'glow' => 'rgba(200,229,53,0.25)'],
+              ['border' => 'var(--clr-orange)', 'badgeCls' => 'tag-orange', 'iconClr' => 'var(--clr-orange)', 'glow' => 'rgba(242,97,53,0.25)'],
+              ['border' => 'var(--clr-teal)',   'badgeCls' => 'tag-teal',   'iconClr' => 'var(--clr-teal)',   'glow' => 'rgba(26,188,176,0.25)'],
+            ];
+            foreach ($rooms as $idx => $room):
+              $cs = $roomCardStyles[$idx % count($roomCardStyles)];
+            ?>
+            <div class="card-lift reveal" data-category="<?php echo htmlspecialchars($room['category']); ?>" style="
+              background: var(--clr-white);
+              border-radius: var(--radius-xl);
+              overflow: hidden;
+              border: 2px solid transparent;
+              transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+              box-shadow: 0 8px 32px rgba(10,22,40,0.06);
+            "
+            onmouseover="this.style.borderColor='<?php echo $cs['border']; ?>'; this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 48px <?php echo $cs['glow']; ?>';"
+            onmouseout="this.style.borderColor='transparent'; this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 32px rgba(10,22,40,0.06)';">
+
+              <!-- Room Image -->
+              <div style="height: 280px; overflow: hidden; position: relative;">
+                <img style="width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s ease;"
+                     src="<?php echo htmlspecialchars($room['image']); ?>"
+                     alt="<?php echo htmlspecialchars($room['title']); ?>"
+                     onmouseover="this.style.transform='scale(1.07)'"
+                     onmouseout="this.style.transform='scale(1)'"/>
+                <?php if (!empty($room['badge'])): ?>
+                <div style="position: absolute; top: 16px; left: 16px;">
+                  <span class="tag <?php echo $cs['badgeCls']; ?>"><?php echo htmlspecialchars($room['badge']); ?></span>
                 </div>
-                <?php endforeach; ?>
+                <?php endif; ?>
+              </div>
+
+              <!-- Room Content -->
+              <div style="padding: 28px 32px 32px;">
+                <!-- Colored line accent -->
+                <div style="height: 3px; width: 40px; background: <?php echo $cs['border']; ?>; border-radius: 2px; margin-bottom: 20px;"></div>
+                <h2 style="font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--clr-dark); margin-bottom: 10px; line-height: 1.2;">
+                  <?php echo htmlspecialchars($room['title']); ?>
+                </h2>
+                <p style="font-size: 13px; color: var(--clr-muted); line-height: 1.8; margin-bottom: 20px;">
+                  <?php echo htmlspecialchars($room['desc']); ?>
+                </p>
+
+                <!-- Feature Icons -->
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid rgba(10,22,40,0.08);">
+                  <?php foreach ($room['icons'] as $ico): ?>
+                  <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--clr-dark);">
+                    <span class="material-symbols-outlined" style="font-size: 18px; color: <?php echo $cs['iconClr']; ?>;"><?php echo htmlspecialchars($ico['icon']); ?></span>
+                    <?php echo htmlspecialchars($ico['label']); ?>
+                  </div>
+                  <?php endforeach; ?>
+                </div>
+
+                <!-- Book CTA -->
+                <a href="https://wa.me/94768843059" target="_blank" class="btn btn-dark" style="width: 100%; justify-content: center; border-radius: var(--radius-md);">
+                  <span class="material-symbols-outlined" style="font-size: 18px;">forum</span>
+                  Inquire via WhatsApp
+                </a>
+              </div>
             </div>
-        </section>
+            <?php endforeach; ?>
+          </div>
+        </div>
+      </section>
 
-        <!-- Resort Valuables & Inclusions -->
-        <section class="mt-24 max-w-container-max mx-auto px-margin-desktop reveal">
-            <div class="bg-on-background text-surface-container rounded-2xl p-8 md:p-12 shadow-2xl">
-                <div class="text-center md:text-left mb-8">
-                    <span class="font-accent-label text-sm md:text-base text-secondary-fixed uppercase tracking-[0.2em]">Our Values &amp; Inclusions</span>
-                    <h3 class="font-headline-lg text-headline-lg text-secondary-fixed mt-2 mb-4">What We Offer Our Guests</h3>
-                    <p class="font-body-lg text-surface-container/80 max-w-3xl">
-                        Discover the unique features, activities, and supportive community environment we provide to ensure your stay near Sigiriya is comfortable, inspiring, and filled with connection.
-                    </p>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 border-t border-b border-secondary/20 py-8 text-surface-container">
-                    <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-secondary-fixed mt-0.5">wifi</span>
-                        <div>
-                            <strong class="font-headline-md text-base text-secondary-fixed block">Free High-Speed WiFi</strong>
-                            <span class="font-body-sm opacity-80">Stay connected seamlessly with our high-speed internet.</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-secondary-fixed mt-0.5">forest</span>
-                        <div>
-                            <strong class="font-headline-md text-base text-secondary-fixed block">Charming &amp; Greeny Nature</strong>
-                            <span class="font-body-sm opacity-80">Surrounded by lush tropical vegetation and serene nature.</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-secondary-fixed mt-0.5">explore</span>
-                        <div>
-                            <strong class="font-headline-md text-base text-secondary-fixed block">Peaceful Villageside Location</strong>
-                            <span class="font-body-sm opacity-80">Near Sigiriya Rock, Pidurangala Rock, and Dambulla Cave Temple.</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-secondary-fixed mt-0.5">fitness_center</span>
-                        <div>
-                            <strong class="font-headline-md text-base text-secondary-fixed block">Daily Gym &amp; Movement</strong>
-                            <span class="font-body-sm opacity-80">Keep fit with free access to our open-air outdoor gym.</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-secondary-fixed mt-0.5">restaurant</span>
-                        <div>
-                            <strong class="font-headline-md text-base text-secondary-fixed block">Traditional Cooking Lessons</strong>
-                            <span class="font-body-sm opacity-80">Learn to cook and eat healthy Sri Lankan curries made with love.</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-secondary-fixed mt-0.5">forum</span>
-                        <div>
-                            <strong class="font-headline-md text-base text-secondary-fixed block">Community Dinners</strong>
-                            <span class="font-body-sm opacity-80">Cozy evenings sharing stories and connecting with other travelers.</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-secondary-fixed mt-0.5">wb_sunny</span>
-                        <div>
-                            <strong class="font-headline-md text-base text-secondary-fixed block">Sunny Afternoons &amp; Sunsets</strong>
-                            <span class="font-body-sm opacity-80">Relaxed tropical afternoons and magical sunset canal walks.</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-secondary-fixed mt-0.5">groups</span>
-                        <div>
-                            <strong class="font-headline-md text-base text-secondary-fixed block">Supportive Co-Living Vibe</strong>
-                            <span class="font-body-sm opacity-80">A warm, welcoming household ideal for long stays and digital nomads.</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="material-symbols-outlined text-secondary-fixed mt-0.5">pets</span>
-                        <div>
-                            <strong class="font-headline-md text-base text-secondary-fixed block">Pets Allowed &amp; Welcomed</strong>
-                            <span class="font-body-sm opacity-80">Bring your furry friends along to enjoy our green open spaces.</span>
-                        </div>
-                    </div>
-                </div>
+      <!-- ======================================
+           INCLUSIONS / WHAT WE OFFER
+      ======================================= -->
+      <section style="background: var(--clr-dark); padding: 100px 0; position: relative; overflow: hidden;" class="reveal vibe-glow-container">
+        <!-- Background Aura Glows -->
+        <div class="vibe-glow vibe-glow-lime" style="top: -150px; right: -50px; opacity: 0.12; width: 450px; height: 450px;"></div>
+        <div class="vibe-glow vibe-glow-teal" style="bottom: -150px; left: 10%; opacity: 0.12; width: 400px; height: 400px;"></div>
 
-                <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-                    <div>
-                        <p class="font-body-md text-sm opacity-80">Ready to join our community? Contact us today to plan your stay!</p>
-                    </div>
-                    <div class="flex gap-4">
-                        <a href="tel:0766800222" class="bg-secondary-fixed text-on-secondary-fixed px-8 py-3.5 font-accent-label text-xs uppercase tracking-widest hover:bg-white hover:text-primary transition-all">Call Now</a>
-                        <a href="https://wa.me/94766800222" target="_blank" class="bg-transparent border border-white text-white px-8 py-3.5 font-accent-label text-xs uppercase tracking-widest hover:bg-white hover:text-primary transition-all">WhatsApp Us</a>
-                    </div>
-                </div>
+        <div class="container" style="position: relative; z-index: 2;">
+
+          <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start;">
+
+            <!-- Left: Heading -->
+            <div style="position: sticky; top: 100px;">
+              <span class="section-label light">Our Values &amp; Inclusions</span>
+              <div class="divider-lime"></div>
+              <h2 style="
+                font-family: var(--font-display);
+                font-size: clamp(28px, 3.5vw, 40px);
+                font-weight: 800;
+                color: var(--clr-white);
+                line-height: 1.1;
+                letter-spacing: -0.03em;
+                margin-bottom: 24px;
+              ">What We<br/>Offer Our<br/><span style="color: var(--clr-lime);">Guests</span></h2>
+              <p style="font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.8; margin-bottom: 28px;">
+                Discover the unique features, activities, and supportive community environment we provide to ensure your stay near Sigiriya is comfortable and filled with connection.
+              </p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="tel:0768843059" class="btn btn-lime" style="padding: 12px 24px; font-size: 13px;">Call Now</a>
+                <a href="https://wa.me/94768843059" target="_blank" class="btn btn-outline-white" style="padding: 12px 24px; font-size: 13px;">WhatsApp Us</a>
+              </div>
             </div>
-        </section>
+
+            <!-- Right: Feature grid -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <?php
+              $offerings = [
+                ['icon' => 'wifi',           'title' => 'Free High-Speed WiFi',         'desc' => 'Stay connected seamlessly with our high-speed internet.',                     'bg' => 'var(--clr-lime)',   'light' => false],
+                ['icon' => 'forest',         'title' => 'Charming & Greeny Nature',     'desc' => 'Surrounded by lush tropical vegetation and serene nature.',                   'bg' => 'var(--clr-teal)',   'light' => true],
+                ['icon' => 'explore',        'title' => 'Peaceful Villageside',          'desc' => 'Near Sigiriya Rock, Pidurangala Rock, and Dambulla Cave Temple.',            'bg' => 'var(--clr-orange)', 'light' => true],
+                ['icon' => 'fitness_center', 'title' => 'Daily Gym & Movement',         'desc' => 'Keep fit with free access to our open-air outdoor gym.',                     'bg' => 'var(--clr-yellow)', 'light' => false],
+                ['icon' => 'restaurant',     'title' => 'Traditional Cooking',          'desc' => 'Learn to cook healthy Sri Lankan curries made with love.',                    'bg' => 'rgba(255,255,255,0.07)', 'light' => true],
+                ['icon' => 'forum',          'title' => 'Community Dinners',            'desc' => 'Cozy evenings sharing stories and connecting with other travelers.',          'bg' => 'rgba(255,255,255,0.07)', 'light' => true],
+                ['icon' => 'wb_sunny',       'title' => 'Sunny Afternoons & Sunsets',   'desc' => 'Relaxed tropical afternoons and magical sunset canal walks.',                 'bg' => 'rgba(255,255,255,0.07)', 'light' => true],
+                ['icon' => 'groups',         'title' => 'Supportive Co-Living Vibe',    'desc' => 'A warm, welcoming household ideal for long stays and digital nomads.',        'bg' => 'rgba(255,255,255,0.07)', 'light' => true],
+                ['icon' => 'pets',           'title' => 'Pets Allowed & Welcomed',      'desc' => 'Bring your furry friends along to enjoy our green open spaces.',              'bg' => 'rgba(255,255,255,0.07)', 'light' => true],
+              ];
+              foreach ($offerings as $off):
+                $isDark = !$off['light'];
+                $textColor = $isDark ? 'var(--clr-dark)' : 'var(--clr-white)';
+                $subColor  = $isDark ? 'rgba(10,22,40,0.65)' : 'rgba(255,255,255,0.55)';
+                $iconColor = $isDark ? 'var(--clr-dark)' : 'var(--clr-lime)';
+              ?>
+              <div class="card-lift" style="
+                background: <?php echo $off['bg']; ?>;
+                border-radius: var(--radius-md);
+                padding: 24px;
+                border: 1.5px solid <?php echo $isDark ? 'rgba(10,22,40,0.1)' : 'rgba(255,255,255,0.08)'; ?>;
+                backdrop-filter: blur(12px) saturate(120%);
+                -webkit-backdrop-filter: blur(12px) saturate(120%);
+                transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+              "
+              onmouseover="this.style.transform='translateY(-6px)'; this.style.borderColor='<?php echo $iconColor; ?>'; <?php echo $isDark ? '' : "this.style.boxShadow='0 12px 30px rgba(255,255,255,0.08)'"; ?>;"
+              onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='<?php echo $isDark ? 'rgba(10,22,40,0.1)' : 'rgba(255,255,255,0.08)'; ?>'; this.style.boxShadow='none';">
+                <div style="margin-bottom: 14px;">
+                  <span class="material-symbols-outlined" style="font-size: 32px; color: <?php echo $iconColor; ?>;"><?php echo $off['icon']; ?></span>
+                </div>
+                <div style="font-family: var(--font-display); font-size: 14px; font-weight: 700; color: <?php echo $textColor; ?>; margin-bottom: 6px; line-height: 1.3;">
+                  <?php echo $off['title']; ?>
+                </div>
+                <div style="font-size: 12px; color: <?php echo $subColor; ?>; line-height: 1.6;">
+                  <?php echo $off['desc']; ?>
+                </div>
+              </div>
+              <?php endforeach; ?>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
     </main>
 
     <!-- Footer -->
     <?php include 'includes/footer.php'; ?>
 
-    <script>
-    </script>
+    <!-- Responsive -->
+    <style>
+      @media (max-width: 1024px) {
+        #rooms-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        section > .container > div[style*="grid-template-columns: 1fr 2fr"] {
+          grid-template-columns: 1fr !important;
+        }
+        section > .container > div[style*="grid-template-columns: 1fr 1fr"] {
+          grid-template-columns: 1fr !important;
+        }
+      }
+      @media (max-width: 640px) {
+        #rooms-grid { grid-template-columns: 1fr !important; }
+        div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+      }
+    </style>
+
 </body>
 </html>
